@@ -94,7 +94,7 @@ python3 -m http.server 8080
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT © Lazy Ants
 
 ## Credits
 
