@@ -3,11 +3,24 @@ window.Game = window.Game || {};
 
 Game.Input = class Input {
   constructor(canvas, handlers) {
-    // handlers: { onJump, onDuckStart, onDuckEnd, onPauseToggle, onConfirm }
+    // handlers: { onJump, onDuckStart, onDuckEnd, onPauseToggle, onConfirm, onLeave }
     this.h = handlers;
     this.canvas = canvas;
     this._bindKeyboard();
     this._bindTouch(canvas);
+    this._bindLeave();
+  }
+
+  // Уход из окна или вкладки: keyup уже не придёт, а забег не должен идти без игрока.
+  _bindLeave() {
+    const leave = () => {
+      this.h.onDuckEnd && this.h.onDuckEnd();
+      this.h.onLeave && this.h.onLeave();
+    };
+    window.addEventListener('blur', leave);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) leave();
+    });
   }
 
   _bindKeyboard() {

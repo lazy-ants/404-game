@@ -33,6 +33,7 @@ Every round the world speeds up and obstacles come more frequently. Your score a
 - Procedural sound effects via Web Audio API
 - Parallax scrolling background
 - Round-based difficulty scaling
+- Pauses by itself when you switch to another tab or window
 - Top-10 leaderboard stored in `localStorage`
 - EN / DE localisation (auto-detected from browser language)
 - Works offline, zero dependencies

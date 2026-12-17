@@ -31,6 +31,7 @@ window.Game = window.Game || {};
       onDuckEnd: () => player && player.setDuck(false),
       onPauseToggle: togglePause,
       onConfirm: handleConfirm,
+      onLeave: () => state === S.PLAYING && setState(S.PAUSED),
     });
 
     Game.i18n.applyDOM();
