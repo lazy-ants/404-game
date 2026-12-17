@@ -1,0 +1,43 @@
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check JavaScript syntax
+        run: for f in src/*.js; do node --check "$f"; done
+      - name: Check that every file index.html loads exists
+        run: |
+          grep -oE '(src|href)="[^"#:]+\.(js|css)"' index.html | cut -d'"' -f2 | while read -r f; do
+            test -f "$f" || { echo "missing: $f"; exit 1; }
+          done
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir site && cp -r index.html style.css src site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

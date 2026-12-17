@@ -2,6 +2,8 @@
 
 An HTML5 endless runner game built with vanilla JS and Canvas API. No dependencies, no build step — just open `index.html` and play.
 
+**[Play it in your browser](https://lazy-ants.github.io/404-game/)**
+
 ![Game preview](preview.png)
 
 ## What is this game?
@@ -95,7 +97,3 @@ python3 -m http.server 8080
 ## License
 
 MIT © Lazy Ants
-
-## Credits
-
-© 2024 [Lazy Ants](https://lazy-ants.de). Built with ❤️ and vanilla JS.
